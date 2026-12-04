@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenSathi - Privacy Policy</title>
+    <meta name="description" content="Privacy Policy for ZenSathi, the AI-powered student wellness and study planner application.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #dbeafe;
+            --text-dark: #1e293b;
+            --text-light: #475569;
+            --bg-color: #f8fafc;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Main Content Layout */
+        main {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 3rem;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            flex: 0 0 250px;
+            display: none;
+        }
+
+        @media (min-width: 1024px) {
+            aside {
+                display: block;
+            }
+        }
+
+        .sidebar-nav {
+            position: sticky;
+            top: 6rem;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-nav h3 {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            display: block;
+        }
+
+        .sidebar-nav a:hover, .sidebar-nav a.active {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header {
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .last-updated {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        section {
+            margin-bottom: 2.5rem;
+            scroll-margin-top: 6rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--primary-light);
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 1.5rem 0 0.75rem 0;
+        }
+
+        p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background-color: var(--primary-light);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem 1.5rem;
+            border-radius: 0 0.25rem 0.25rem 0;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box p {
+            color: var(--text-dark);
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--white);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            main {
+                padding: 0 1rem;
+                margin: 1.5rem auto;
+            }
+            .content {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="/" class="logo-text">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                ZenSathi
+            </a>
+            <nav style="display: flex; gap: 1.5rem;">
+                <a href="/" style="text-decoration: none; color: var(--text-dark); font-weight: 500;">Home</a>
+                <a href="/privacy-policy" style="text-decoration: none; color: var(--primary-color); font-weight: 600;">Privacy Policy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <aside>
+            <nav class="sidebar-nav">
+                <h3>Table of Contents</h3>
+                <ul id="toc-list">
+                    <li><a href="#introduction">1. Introduction</a></li>
+                    <li><a href="#information-we-collect">2. Information We Collect</a></li>
+                    <li><a href="#how-we-use">3. How We Use Information</a></li>
+                    <li><a href="#data-storage">4. Data Storage and Security</a></li>
+                    <li><a href="#third-party">5. Third-Party Services & AI</a></li>
+                    <li><a href="#data-sharing">6. Data Sharing</a></li>
+                    <li><a href="#retention">7. Data Retention & Deletion</a></li>
+                    <li><a href="#childrens-privacy">8. Children's Privacy</a></li>
+                    <li><a href="#privacy-rights">9. User Privacy Rights</a></li>
+                    <li><a href="#changes">10. Changes to Policy</a></li>
+                    <li><a href="#contact">11. Contact Information</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="content">
+            <div class="page-header">
+                <h1>Privacy Policy</h1>
+                <p class="last-updated">Last Updated: December 4, 2026</p>
+            </div>
+
+            <section id="introduction">
+                <h2>1. Introduction</h2>
+                <p>Welcome to ZenSathi ("we," "our," or "us"). We are committed to protecting your privacy and ensuring you have a secure experience while using our Android application. This Privacy Policy explains how your personal information is collected, used, and disclosed when you use the ZenSathi application (the "App") and its associated services.</p>
+                <p>ZenSathi is designed to bridge the gap between academic productivity and mental wellness for students, utilizing local storage and external Generative AI services to provide an intelligent study companion.</p>
+            </section>
+
+            <section id="information-we-collect">
+                <h2>2. Information We Collect</h2>
+
+                <h3>A. Information You Provide to Us</h3>
+                <p>When you register an account or use our App, we collect the following personal and academic information:</p>
+                <ul>
+                    <li><strong>Account Profile Data:</strong> Your name, email address, role (Student or Faculty), institution name, course, department, and academic year.</li>
+                    <li><strong>Authentication Data:</strong> Passwords (which are securely hashed) or Google OAuth credentials if you choose to sign in with Google.</li>
+                    <li><strong>User-Generated Content:</strong> Syllabus documents (PDFs) you upload, custom study prompts, chat messages sent to the AI Tutor (CalmBot), journal entries, and mood tracking logs.</li>
+                    <li><strong>Mentorship & Support:</strong> Information you provide when submitting a support request or engaging in faculty mentorship chats within the App.</li>
+                </ul>
+
+                <h3>B. Automatically Collected Information</h3>
+                <p>Based on our current implementation, we <strong>do not</strong> use third-party analytics SDKs (like Firebase Analytics or Crashlytics) to automatically track your device identifiers, location, or usage behavior. All tracking (such as study session duration, Pomodoro timer completion, and quiz scores) is logged locally by the app to provide you with personal analytics.</p>
+            </section>
+
+            <section id="how-we-use">
+                <h2>3. How We Use Your Information</h2>
+                <p>We use the collected information for the following specific purposes:</p>
+                <ul>
+                    <li><strong>Core App Functionality:</strong> To create and manage your account, verify your identity, and save your preferences.</li>
+                    <li><strong>AI-Powered Assistance:</strong> To process your uploaded syllabi and questions through external AI APIs (like Google Gemini) to generate personalized study plans, flashcards, MCQs, and wellness advice (CalmBot).</li>
+                    <li><strong>Personalized Analytics:</strong> To display your personal progress, study habits, and mood trends on your local dashboard.</li>
+                    <li><strong>Facilitating Communication:</strong> To enable the internal messaging system between students and assigned faculty mentors.</li>
+                </ul>
+            </section>
+
+            <section id="data-storage">
+                <h2>4. Data Storage and Security</h2>
+
+                <div class="highlight-box">
+                    <p><strong>Offline-First Architecture:</strong> The vast majority of your sensitive personal data—including journal entries, mood logs, generated flashcards, quiz results, and study sessions—is stored strictly locally on your Android device using a Room Database.</p>
+                </div>
+
+                <p>We utilize Android DataStore for secure session management. Your passwords are cryptographically hashed before being stored in the local database. Because data is stored locally, we cannot recover your journal entries or study history if you uninstall the app or clear the app data, unless you utilize Android's built-in system backup.</p>
+                <p>While we implement reasonable security measures, no electronic device or software is 100% secure. You are responsible for keeping your physical device and account credentials safe.</p>
+            </section>
+
+            <section id="third-party">
+                <h2>5. Third-Party Services and AI Processing</h2>
+                <p>To provide advanced educational features, ZenSathi integrates with third-party Artificial Intelligence APIs (specifically Google Gemini and OpenAI).</p>
+                <ul>
+                    <li><strong>Data Sent to AI:</strong> When you use the AI Syllabus Tutor, Study Planner, or CalmBot, the text prompts you type and the contents of the syllabus PDFs you upload are securely transmitted to these AI providers to generate a response.</li>
+                    <li><strong>No Training on Your Data:</strong> We configure our API requests to ensure that these third-party providers do not use your personal prompts or syllabus data to train their public models.</li>
+                    <li><strong>Caution:</strong> We strongly advise you <strong>not</strong> to include highly sensitive personal information (such as passwords, financial data, or sensitive medical histories) in your chat messages with the AI or in uploaded documents.</li>
+                </ul>
+            </section>
+
+            <section id="data-sharing">
+                <h2>6. Data Sharing</h2>
+                <p>We <strong>do not sell, rent, or trade</strong> your personal information to third parties. We only share data in the following limited circumstances:</p>
+                <ul>
+                    <li><strong>With Service Providers:</strong> Namely, the AI API providers (Google/OpenAI) solely for the purpose of processing your specific requests within the app.</li>
+                    <li><strong>With Faculty/Institutions:</strong> If you are using the app as part of a faculty mentorship program, your assigned faculty member can view your submitted assignments, doubt requests, and basic profile info within the app's ecosystem.</li>
+                    <li><strong>Legal Requirements:</strong> If required by law, court order, or governmental authority.</li>
+                </ul>
+            </section>
+
+            <section id="retention">
+                <h2>7. Data Retention and Deletion</h2>
+                <p>Since your primary data is stored locally on your Android device, you have complete control over its retention.</p>
+                <ul>
+                    <li><strong>Local Deletion:</strong> You can delete all your personal data, journal entries, and study history instantly by going to your Android device settings and clearing the App Data for ZenSathi, or by uninstalling the application.</li>
+                    <li><strong>Account Deletion:</strong> You can use the in-app settings to clear your user session and local profile data.</li>
+                </ul>
+            </section>
+
+            <section id="childrens-privacy">
+                <h2>8. Children's Privacy</h2>
+                <p>ZenSathi is intended for high school and university students. We do not knowingly collect personally identifiable information from children under the age of 13. If you are a parent or guardian and you believe your child has provided us with personal data, please contact us so we can guide you on how to clear the local device data.</p>
+            </section>
+
+            <section id="privacy-rights">
+                <h2>9. User Privacy Rights</h2>
+                <p>Depending on your location, you may have the right to access, correct, or delete your personal data. Because ZenSathi operates primarily as a local, offline-first application, you can exercise these rights directly within the app interface or through your Android device's application management settings.</p>
+            </section>
+
+            <section id="changes">
+                <h2>10. Changes to This Privacy Policy</h2>
+                <p>We may update our Privacy Policy from time to time to reflect changes in our app's features or legal requirements. We will notify you of any material changes by updating the "Last Updated" date at the top of this policy. We encourage you to review this policy periodically.</p>
+            </section>
+
+            <section id="contact">
+                <h2>11. Contact Information</h2>
+                <p>If you have any questions, concerns, or feedback regarding this Privacy Policy or our data practices, please contact the developer:</p>
+                <div class="highlight-box">
+                    <p><strong>Email:</strong> adarshrajm@gmail.com</p>
+                    <p><strong>Developer:</strong> Adarsh Raj</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="header-container" style="justify-content: center;">
+            <p class="footer-text">© 2026 ZenSathi: Study Better, Feel Better. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script to highlight the active section in the sidebar as user scrolls
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.sidebar-nav a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
