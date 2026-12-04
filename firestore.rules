@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for security checks
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && getUserData().role == 'ADMIN';
+    }
+
+    function isFaculty() {
+      return isAuthenticated() && getUserData().role == 'FACULTY' && getUserData().approvalStatus == 'APPROVED';
+    }
+
+    // User personal private data isolation
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /profile/{document=**} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /mood_records/{document=**} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /stress_records/{document=**} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /journal_entries/{document=**} {
+        allow read, write: if isOwner(userId); // Private journals never readable by faculty/admin
+      }
+
+      match /ai_conversations/{document=**} {
+        allow read, write: if isOwner(userId); // Private AI chats never readable by faculty/admin
+      }
+
+      match /study_plans/{document=**} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /exam_records/{document=**} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /quiz_results/{document=**} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Institutional Study Materials (Shared Read, Faculty/Admin Write)
+    match /study_materials/{materialId} {
+      allow read: if isAuthenticated();
+      allow create, update, delete: if isFaculty() || isAdmin();
+    }
+
+    // Assignments & Submissions
+    match /assignments/{assignmentId} {
+      allow read: if isAuthenticated();
+      allow create, update, delete: if isFaculty() || isAdmin();
+    }
+
+    match /submissions/{submissionId} {
+      allow read: if isAuthenticated() && (resource.data.studentEmail == request.auth.token.email || isFaculty() || isAdmin());
+      allow create, update: if isAuthenticated();
+    }
+
+    // Audit Logs (Admin only)
+    match /audit_logs/{logId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Guest demo collection isolation (Read-only or restricted demo)
+    match /guest_demo_records/{document=**} {
+      allow read, write: if true; // Demo data only, no real user records stored here
+    }
+  }
+}

@@ -1,0 +1,45 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Android specific
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+bin/
+gen/
+out/
+
+# Keystore files
+*.jks
+*.keystore
+*.cer
+*.pem
+
+# Signing files
+signing.properties
+keystore.properties
+
+# Secrets and environment variables
+*.env
+google-services.json
+GoogleService-Info.plist
+
+# Gradle
+.gradle/
+build/
+app/build/
