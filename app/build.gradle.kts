@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "com.studyzen.app"
+    namespace = "com.zensathi.app"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.studyzen.app"
+        applicationId = "com.zensathi.app"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
